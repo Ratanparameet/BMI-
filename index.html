@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthMetrics | Advanced BMI & Nutrition Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+
+    <main class="container">
+        <header>
+            <h1>Health<span>Metrics</span></h1>
+            <p>Advanced BMI & Nutrition Analysis</p>
+        </header>
+
+        <div class="calculator-wrapper">
+            <div class="input-section card">
+
+                <div class="gender-selection">
+                    <label class="gender-btn active">
+                        <input type="radio" name="gender" value="male" checked>
+                        <i class="fas fa-mars"></i> Male
+                    </label>
+                    <label class="gender-btn">
+                        <input type="radio" name="gender" value="female">
+                        <i class="fas fa-venus"></i> Female
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <label for="age">Age</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="age" min="2" max="120" value="25">
+                        <span class="unit">years</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="height">Height</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="height" min="50" max="250" value="175">
+                        <span class="unit" id="height-unit">cm</span>
+                    </div>
+                    <input type="range" id="height-slider" min="50" max="250" value="175">
+                </div>
+
+                <div class="input-group">
+                    <label for="weight">Weight</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="weight" min="10" max="300" value="70">
+                        <span class="unit" id="weight-unit">kg</span>
+                    </div>
+                    <input type="range" id="weight-slider" min="10" max="300" value="70">
+                </div>
+
+                <div class="input-group">
+                    <label for="activity">Activity Level</label>
+                    <select id="activity" class="custom-select">
+                        <option value="1.2">Little or no exercise</option>
+                        <option value="1.375">Light exercise</option>
+                        <option value="1.55" selected>Moderate exercise</option>
+                        <option value="1.725">Heavy exercise</option>
+                        <option value="1.9">Very heavy exercise</option>
+                    </select>
+                </div>
+
+                <button id="calculate-btn" class="primary-btn">
+                    <span>Calculate Metrics</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="results-section card hidden" id="results-panel">
+                <div class="bmi-score-container">
+                    <div class="circular-progress">
+                        <div class="inner-circle">
+                            <h2 id="bmi-value">--</h2>
+                            <p>BMI</p>
+                        </div>
+                    </div>
+                    <h3 id="bmi-category" class="category-text">Category</h3>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <i class="fas fa-weight"></i>
+                        <h4>Ideal Weight</h4>
+                        <p id="ideal-weight">--</p>
+                    </div>
+                    <div class="insight-card">
+                        <i class="fas fa-fire-alt"></i>
+                        <h4>Daily Calories</h4>
+                        <p id="tdee">-- kcal</p>
+                    </div>
+                    <div class="insight-card">
+                        <i class="fas fa-tint"></i>
+                        <h4>Daily Water</h4>
+                        <p id="water-intake">-- L</p>
+                    </div>
+                    <div class="insight-card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>BMR</h4>
+                        <p id="bmr">-- kcal</p>
+                    </div>
+                </div>
+
+                <div class="advice-section">
+                    <h3><i class="fas fa-apple-alt"></i> Nutrition & Lifestyle Advice</h3>
+                    <div class="advice-content" id="advice-content">
+                        <!-- Content generated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
